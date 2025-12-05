@@ -491,11 +491,13 @@ export default class Topic extends RestModel {
     this._details = this.store.createRecord("topicDetails", value);
   }
 
+  @dependentKeyCompat
   @discourseComputed("visible")
   invisible(visible) {
     return visible !== undefined ? !visible : undefined;
   }
 
+  @dependentKeyCompat
   @discourseComputed("visibility_reason_id")
   visibilityReasonTranslated() {
     if (
